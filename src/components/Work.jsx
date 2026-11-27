@@ -1,10 +1,10 @@
 import React from 'react';
 import project from '../assets/Xakal.png';
-import project1 from '../assets/project1.JPG';
+// import project1 from '../assets/project1.JPG';
 import project2 from '../assets/agraga.png';
 import project3 from '../assets/Digital.png';
 import project4 from '../assets/Codeup.png';
-import project5 from '../assets/project5.JPG';
+// import project5 from '../assets/project5.JPG';
 
 const Work = () => {
   return (

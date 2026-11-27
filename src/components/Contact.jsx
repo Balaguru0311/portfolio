@@ -1,39 +1,39 @@
-import React, {useState} from 'react'
-import emailjs from 'emailjs-com';
+import {useState} from 'react'
+// import emailjs from 'emailjs-com';
 
 const Contact = () => {
-  const [formData, setFormData] = useState({  
-    name: '',  
-    email: '',  
-    message: ''  
-});  
-const [successMessage, setSuccessMessage] = useState('');  
-const [errorMessage, setErrorMessage] = useState('');  
+//   const [formData, setFormData] = useState({  
+//     name: '',  
+//     email: '',  
+//     message: ''  
+// });  
+const [successMessage] = useState('');  
+const [errorMessage] = useState('');  
 
-const handleChange = (e) => {  
-    const { name, value } = e.target;  
-    setFormData({  
-        ...formData,  
-        [name]: value  
-    });  
-};  
+// const handleChange = (e) => {  
+//     const { name, value } = e.target;  
+//     setFormData({  
+//         ...formData,  
+//         [name]: value  
+//     });  
+// };  
 
-const handleSubmit = (e) => {  
-    e.preventDefault();  
+// const handleSubmit = (e) => {  
+//     e.preventDefault();  
 
-    emailjs.send('service_fsh7ulp', 'template_4br52an', formData, 'wldYXEHl8-uILOtEp')  
-        .then((response) => {  
-            console.log('SUCCESS!', response.status, response.text);  
-            setSuccessMessage('Message sent successfully!');  
-            setFormData({ name: '', email: '', message: '' }); // Clear form 
-            setTimeout(() => setSuccessMessage(''), 3000); 
-        })  
-        .catch((err) => {  
-            console.error('FAILED...', err);  
-            setErrorMessage('Failed to send message, please try again later.');  
-            setTimeout(()=>{setErrorMessage("");},3000);
-        });  
-};  
+//     emailjs.send('service_fsh7ulp', 'template_4br52an', formData, 'wldYXEHl8-uILOtEp')  
+//         .then((response) => {  
+//             console.log('SUCCESS!', response.status, response.text);  
+//             setSuccessMessage('Message sent successfully!');  
+//             setFormData({ name: '', email: '', message: '' }); // Clear form 
+//             setTimeout(() => setSuccessMessage(''), 3000); 
+//         })  
+//         .catch((err) => {  
+//             console.error('FAILED...', err);  
+//             setErrorMessage('Failed to send message, please try again later.');  
+//             setTimeout(()=>{setErrorMessage("");},3000);
+//         });  
+// };  
 
   return (
     <div name='contact' className='w-full h-screen bg-[#0a192f] flex justify-center items-center p-4'>

@@ -6,10 +6,10 @@ import JavaScript from '../assets/javascript.png';
 import ReactImg from '../assets/react.png';
 import Node from '../assets/node.png';
 //import FireBase from '../assets/firebase.png';
-import Mysql from '../assets/Mysql.png';
+// import Mysql from '../assets/Mysql.png';
 import GitHub from '../assets/github.png';
 //import Tailwind from '../assets/tailwind.png';
-import Php from '../assets/php.png';
+// import Php from '../assets/php.png';
 
 const Skills = () => {
   return (
