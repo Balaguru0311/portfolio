@@ -1,31 +1,72 @@
+
 import React from 'react';
 
 const About = () => {
   return (
-    <div name='about' className='w-full h-screen bg-[#0a192f] text-gray-300'>
-      <div className='flex flex-col justify-center items-center w-full h-full'>
-        <div className='max-w-[1000px] w-full grid grid-cols-2 gap-8'>
-          <div className='sm:text-right pb-8 pl-4'>
-            <p className='text-4xl font-bold inline border-b-4 border-pink-600'>
-              About
+    <section
+      name="about"
+      className="w-full min-h-screen bg-[#0a192f] text-gray-300 flex items-center py-24"
+    >
+      <div className="max-w-[1100px] w-full mx-auto px-6 sm:px-8">
+        <div className="grid md:grid-cols-2 gap-10 md:gap-14 items-start">
+          <div>
+            <p className="text-4xl sm:text-5xl font-bold inline-block border-b-4 border-pink-600 pb-2">
+              About Me
+            </p>
+
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#ccd6f6] mt-8 leading-snug">
+              Building responsive, reusable and user-friendly web experiences.
+            </h2>
+          </div>
+
+          <div className="space-y-5 text-[#8892b0] leading-relaxed text-base sm:text-lg">
+            <p>
+              I'm Balasubiramani, a Frontend Developer with 4.5 years of
+              experience focused on React.js development. I have worked on
+              developing and maintaining web application interfaces across
+              different business domains.
+            </p>
+
+            <p>
+              My experience includes building reusable React components,
+              developing responsive layouts, integrating REST APIs and
+              managing application state using Redux and Context API. I work
+              with JavaScript (ES6+), TypeScript and modern UI libraries to
+              create maintainable frontend applications.
+            </p>
+
+            <p>
+              I also have experience collaborating with backend developers,
+              designers and QA teams, investigating UI issues, validating
+              browser behavior and improving frontend performance.
+            </p>
+
+            <p>
+              Alongside professional work, I build independent projects to
+              strengthen my skills and explore practical application
+              development.
             </p>
           </div>
-          <div></div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-14">
+          <div className="border border-[#233554] rounded-lg p-5">
+            <p className="text-3xl font-bold text-pink-500">4.5 Years</p>
+            <p className="text-[#8892b0] mt-2">Frontend Development</p>
           </div>
-          <div className='max-w-[1000px] w-full grid sm:grid-cols-2 gap-8 px-4'>
-            <div className='sm:text-right text-4xl font-bold'>
-              <p>Hi. I'm Balasubiramani, nice to meet you. Please take a look around.</p>
-            </div>
-            <div>
-              <p>I am passionate about building excellent software that improves
-              the lives of those around me. I specialize in creating software
-              for clients ranging from individuals and small-businesses all the
-              way to large enterprise corporations. What would you do if you had
-              a software expert available at your fingertips?</p>  
-            </div>
+
+          <div className="border border-[#233554] rounded-lg p-5">
+            <p className="text-3xl font-bold text-pink-500">React.js</p>
+            <p className="text-[#8892b0] mt-2">Primary Frontend Technology</p>
           </div>
+
+          <div className="border border-[#233554] rounded-lg p-5">
+            <p className="text-3xl font-bold text-pink-500">Responsive UI</p>
+            <p className="text-[#8892b0] mt-2">Web Application Development</p>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

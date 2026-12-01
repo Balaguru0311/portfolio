@@ -1,167 +1,134 @@
+
 import React from 'react';
-import project from '../assets/Xakal.png';
-// import project1 from '../assets/project1.JPG';
-import project2 from '../assets/agraga.png';
-import project3 from '../assets/Digital.png';
-import project4 from '../assets/Codeup.png';
-// import project5 from '../assets/project5.JPG';
+
+import xakalImage from '../assets/Xakal.png';
+import agragaImage from '../assets/agraga.png';
+import digitalImage from '../assets/Digital.png';
+import codeupImage from '../assets/Codeup.png';
+
+const projects = [
+  {
+    title: 'Xakal App',
+    type: 'Company Project',
+    category: 'React.js Application',
+    image: xakalImage,
+    description:
+      'A business application project. My portfolio presents this as professional frontend experience; company source code is not shared.',
+    technologies: ['React.js', 'React Bootstrap'],
+    demo: 'https://thexakal.com',
+  },
+  {
+    title: 'Agraga Website',
+    type: 'Company Project',
+    category: 'Business Website',
+    image: agragaImage,
+    description:
+      'A company website project included to demonstrate professional website development experience. Source code is confidential.',
+    technologies: ['Frontend Development', 'Responsive UI'],
+    demo: 'https://agraga.com',
+  },
+  {
+    title: 'Digital Marketing Website',
+    type: 'Personal Project',
+    category: 'Website',
+    image: digitalImage,
+    description:
+      'An independently developed digital marketing website, demonstrating responsive page layouts and frontend implementation.',
+    technologies: ['React.js', 'CSS', 'Responsive Design'],
+    demo: 'https://tecezes.netlify.app/',
+  },
+  {
+    title: 'Codeup Website',
+    type: 'Company Project',
+    category: 'Company Website',
+    image: codeupImage,
+    description:
+      'A company website project included as part of my professional experience. Company source code is not publicly shared.',
+    technologies: ['Frontend Development', 'Responsive UI'],
+    demo: 'https://codeupglobal.com/',
+  },
+];
 
 const Work = () => {
   return (
-    <div name='work' className='w-full md:h-screen text-gray-300 bg-[#0a192f]'>
-      <div className='max-w-[1000px] mx-auto p-4 flex flex-col justify-center w-full h-full'>
-        <div className='pb-8'>
-          <p className='text-4xl font-bold inline border-b-4 text-gray-300 border-pink-600'>
-            Work
+    <section
+      name="work"
+      className="w-full min-h-screen bg-[#0a192f] text-gray-300 py-24"
+    >
+      <div className="max-w-[1100px] mx-auto px-6 sm:px-8">
+        <div className="mb-10">
+          <p className="text-4xl sm:text-5xl font-bold inline-block border-b-4 border-pink-600 pb-2">
+            Featured Projects
           </p>
-          <p className='py-6'>Check out some of my recent work</p>
+
+          <p className="text-[#8892b0] mt-5 max-w-2xl leading-relaxed">
+            A selection of company and personal projects I have worked on.
+            Company projects are presented as experience highlights; their
+            source code is not publicly available.
+          </p>
         </div>
 
-{/* Container */}
-        <div className='grid sm:grid-cols-2 md:grid-cols-3 gap-4'>
+        <div className="grid sm:grid-cols-2 gap-7">
+          {projects.map((project) => (
+            <article
+              key={project.title}
+              className="bg-[#112240] border border-[#233554] rounded-xl overflow-hidden shadow-lg shadow-black/20 hover:border-pink-500/70 transition-colors"
+            >
+              <div className="aspect-[16/10] overflow-hidden bg-[#172b4d]">
+                <img
+                  src={project.image}
+                  alt={`${project.title} project screenshot`}
+                  className="w-full h-full object-cover object-top"
+                  loading="lazy"
+                />
+              </div>
 
-            {/* Grid Item */}
-          <div
-            style={{ backgroundImage: `url(${project})` }}
-            className='shadow-lg shadow-[#040c16] group container rounded-md flex justify-center items-center mx-auto content-div'
-          >
-            {/* Hover Effects */}
-            <div className='opacity-0 group-hover:opacity-100'>
-              <span className='text-2xl font-bold text-white tracking-wider'>
-                Xakal App -React JS Application
-              </span>
-              <div className='pt-8 text-center'>
-                <a href='https:\\thexakal.com' target='_blank' rel="noreferrer">
-                  <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>
-                    Demo
-                  </button>
-                </a>
-                <a href='/'>
-                  <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>
-                    Code
-                  </button>
-                </a>
+              <div className="p-5 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span className="text-xs uppercase tracking-wider text-pink-400 font-semibold">
+                    {project.type}
+                  </span>
+
+                  <span className="text-xs text-[#8892b0]">
+                    {project.category}
+                  </span>
+                </div>
+
+                <h3 className="text-xl sm:text-2xl font-bold text-[#ccd6f6]">
+                  {project.title}
+                </h3>
+
+                <p className="text-sm sm:text-base text-[#8892b0] leading-relaxed mt-3">
+                  {project.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2 mt-5">
+                  {project.technologies.map((technology) => (
+                    <span
+                      key={technology}
+                      className="text-xs sm:text-sm text-gray-300 bg-[#0a192f] border border-[#233554] rounded px-2.5 py-1.5"
+                    >
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-6">
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center rounded px-5 py-2.5 bg-pink-600 text-white font-semibold hover:bg-pink-700 transition-colors"
+                  >
+                    Visit Website
+                  </a>
+                </div>
               </div>
-            </div>
-          </div>
-          {/* <div
-            style={{ backgroundImage: `url(${project1})` }}
-            className='shadow-lg shadow-[#040c16] group container rounded-md flex justify-center items-center mx-auto content-div'
-          >
-            <div className='opacity-0 group-hover:opacity-100'>
-              <span className='text-2xl font-bold text-white tracking-wider'>
-                Food recipe App -React JS Application
-              </span>
-              <div className='pt-8 text-center'>
-                <a href='https://balaguru89.github.io/recipeapp/'>
-                  <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>
-                    Demo
-                  </button>
-                </a>
-                <a href='/'>
-                  <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>
-                    Code
-                  </button>
-                </a>
-              </div>
-            </div>
-          </div> */}
-            {/* Grid Item */}
-          <div
-            style={{ backgroundImage: `url(${project2})` }}
-            className='shadow-lg shadow-[#040c16] group container rounded-md flex justify-center items-center mx-auto content-div'
-          >
-            {/* Hover Effects */}
-            <div className='opacity-0 group-hover:opacity-100'>
-              <span className='text-2xl font-bold text-white tracking-wider'>
-                Agraga Website
-              </span>
-              <div className='pt-8 text-center'>
-                <a href='https:\\agraga.com' target='_blank' rel="noreferrer">
-                  <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>
-                    Demo
-                  </button>
-                </a>
-                <a href='/'>
-                  <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>
-                    Code
-                  </button>
-                </a>
-              </div>
-            </div>
-          </div>
-          <div
-            style={{ backgroundImage: `url(${project3})` }}
-            className='shadow-lg shadow-[#040c16] group container rounded-md flex justify-center items-center mx-auto content-div'
-          >
-            {/* Hover Effects */}
-            <div className='opacity-0 group-hover:opacity-100'>
-              <span className='text-2xl font-bold text-white tracking-wider'>
-                Digital Marketting Website 
-              </span>
-              <div className='pt-8 text-center'>
-                <a href='https://tecezes.netlify.app/' target='_blank' rel="noreferrer">
-                  <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>
-                    Demo
-                  </button>
-                </a>
-                <a href='/'>
-                  <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>
-                    Code
-                  </button>
-                </a>
-              </div>
-            </div>
-          </div>
-            {/* Grid Item */}
-          <div
-            style={{ backgroundImage: `url(${project4})` }}
-            className='shadow-lg shadow-[#040c16] group container rounded-md flex justify-center items-center mx-auto content-div'
-          >
-            {/* Hover Effects */}
-            <div className='opacity-0 group-hover:opacity-100'>
-              <span className='text-2xl font-bold text-white tracking-wider'>
-                Codeup Website
-              </span>
-              <div className='pt-8 text-center'>
-                <a href='https://codeupglobal.com/' target='_blank' rel="noreferrer">
-                  <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>
-                    Demo
-                  </button>
-                </a>
-                <a href='/'>
-                  <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>
-                    Code
-                  </button>
-                </a>
-              </div>
-            </div>
-          </div>
-          {/* <div
-            style={{ backgroundImage: `url(${project5})` }}
-            className='shadow-lg shadow-[#040c16] group container rounded-md flex justify-center items-center mx-auto content-div'
-          >
-            <div className='opacity-0 group-hover:opacity-100'>
-              <span className='text-2xl font-bold text-white tracking-wider'>
-                Validation Form -PHP Application
-              </span>
-              <div className='pt-8 text-center'>
-                <a href='/'>
-                  <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>
-                    Demo
-                  </button>
-                </a>
-                <a href='/'>
-                  <button className='text-center rounded-lg px-4 py-3 m-2 bg-white text-gray-700 font-bold text-lg'>
-                    Code
-                  </button>
-                </a>
-              </div>
-            </div>
-          </div> */}
+            </article>
+          ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
