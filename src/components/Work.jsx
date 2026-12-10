@@ -1,21 +1,53 @@
 
 import React from 'react';
 
-import xakalImage from '../assets/Xakal.png';
 import agragaImage from '../assets/agraga.png';
 import digitalImage from '../assets/Digital.png';
 import codeupImage from '../assets/Codeup.png';
+import freightcoreImage from '../assets/FreightCore.png';
+import ecommerceImage from '../assets/Ecommerce.png';
+import cricscoreImage from "../assets/CricScorePro.png";
 
 const projects = [
-  {
-    title: 'Xakal App',
-    type: 'Company Project',
-    category: 'React.js Application',
-    image: xakalImage,
+    {
+    title: 'CricScore – Cricket Scoring Application',
+    type: 'Personal Project',
+    category: 'Sports Web Application',
+    image: cricscoreImage,
     description:
-      'A business application project. My portfolio presents this as professional frontend experience; company source code is not shared.',
-    technologies: ['React.js', 'React Bootstrap'],
-    demo: 'https://thexakal.com',
+      'Built a cricket scoring application featuring match setup, team and player management, ball-by-ball scoring and match scorecards.',
+    technologies: ['React.js', 'Tailwind CSS'],
+    demo: 'https://cricscorepro.netlify.app/',
+  },
+  {
+    title: 'Digital Marketing Website',
+    type: 'Personal Project',
+    category: 'Digital Marketing Website',
+    image: digitalImage,
+    description:
+      'An independently developed digital marketing website, demonstrating responsive page layouts and frontend implementation.',
+    technologies: ['React.js'],
+    demo: 'https://tecezes.netlify.app/',
+  },
+  {
+    title: 'FreightCore Logistics',
+    type: 'Personal Project',
+    category: 'Logistics Website Concept',
+    image: freightcoreImage,
+    description:
+      'A logistics website concept featuring freight services, shipment visibility concepts, network performance sections and a modern business-oriented user interface.',
+    technologies: ['Next.js', 'React.js', 'Tailwind CSS'],
+    demo: 'https://freightcore-logistics-teal.vercel.app/',
+  },
+  {
+    title: 'E-commerce Application',
+    type: 'Personal Project',
+    category: 'E-commerce Frontend',
+    image: ecommerceImage,
+    description:
+      'Developed an e-commerce frontend featuring product listings, category browsing and shopping cart functionality using reusable components.',
+    technologies: ['Next.js', 'React.js', 'TypeScript', 'Tailwind CSS'],
+    demo: 'https://e-commerce-alpha-snowy-50.vercel.app/',
   },
   {
     title: 'Agraga Website',
@@ -24,18 +56,8 @@ const projects = [
     image: agragaImage,
     description:
       'A company website project included to demonstrate professional website development experience. Source code is confidential.',
-    technologies: ['Frontend Development', 'Responsive UI'],
+    technologies: ['HTML', 'CSS','JS','Responsive UI'],
     demo: 'https://agraga.com',
-  },
-  {
-    title: 'Digital Marketing Website',
-    type: 'Personal Project',
-    category: 'Website',
-    image: digitalImage,
-    description:
-      'An independently developed digital marketing website, demonstrating responsive page layouts and frontend implementation.',
-    technologies: ['React.js', 'CSS', 'Responsive Design'],
-    demo: 'https://tecezes.netlify.app/',
   },
   {
     title: 'Codeup Website',
@@ -43,10 +65,11 @@ const projects = [
     category: 'Company Website',
     image: codeupImage,
     description:
-      'A company website project included as part of my professional experience. Company source code is not publicly shared.',
-    technologies: ['Frontend Development', 'Responsive UI'],
+      'A company website project included as part of my professional experience, demonstrating frontend development and responsive website implementation.',
+    technologies: ['HTML', 'CSS','JS','Responsive UI'],
     demo: 'https://codeupglobal.com/',
   },
+  
 ];
 
 const Work = () => {
@@ -58,13 +81,14 @@ const Work = () => {
       <div className="max-w-[1100px] mx-auto px-6 sm:px-8">
         <div className="mb-10">
           <p className="text-4xl sm:text-5xl font-bold inline-block border-b-4 border-pink-600 pb-2">
-            Featured Projects
+            Projects
           </p>
 
           <p className="text-[#8892b0] mt-5 max-w-2xl leading-relaxed">
-            A selection of company and personal projects I have worked on.
-            Company projects are presented as experience highlights; their
-            source code is not publicly available.
+            A selection of professional and personal projects showcasing my
+            frontend development experience, responsive UI implementation
+            and React.js skills. Company projects are presented as experience
+            highlights; their source code is not publicly available.
           </p>
         </div>
 
@@ -117,13 +141,14 @@ const Work = () => {
                   <a
                     href={project.demo}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center justify-center rounded px-5 py-2.5 bg-pink-600 text-white font-semibold hover:bg-pink-700 transition-colors"
                   >
                     Visit Website
                   </a>
                 </div>
               </div>
+              
             </article>
           ))}
         </div>

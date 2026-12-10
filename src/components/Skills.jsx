@@ -4,7 +4,7 @@ import React from 'react';
 const skillGroups = [
   {
     title: 'Frontend Development',
-    description: 'Core web technologies used to build responsive interfaces.',
+    description: 'Core technologies for developing modern web interfaces.',
     skills: [
       'HTML5',
       'CSS3',
@@ -15,7 +15,7 @@ const skillGroups = [
   },
   {
     title: 'React & State Management',
-    description: 'Building component-based applications and managing UI state.',
+    description: 'Building reusable components and managing application state.',
     skills: [
       'React Hooks',
       'React Router',
@@ -27,29 +27,27 @@ const skillGroups = [
   },
   {
     title: 'UI & Styling',
-    description: 'Creating consistent layouts and responsive user experiences.',
+    description: 'Developing responsive layouts and consistent user interfaces.',
     skills: [
       'Material UI (MUI)',
       'Tailwind CSS',
       'React Bootstrap',
-      'Styled Components',
       'Responsive Design',
     ],
   },
   {
     title: 'API Integration',
-    description: 'Connecting frontend interfaces with backend services.',
+    description: 'Connecting frontend applications with backend services.',
     skills: [
       'REST APIs',
       'Asynchronous Operations',
       'Error Handling',
-      'Authentication',
       'Form Validation',
     ],
   },
   {
     title: 'Development & Debugging',
-    description: 'Diagnosing issues and improving frontend quality.',
+    description: 'Debugging applications and improving frontend quality.',
     skills: [
       'Chrome DevTools',
       'Browser Debugging',
@@ -59,15 +57,36 @@ const skillGroups = [
   },
   {
     title: 'Tools & Deployment',
-    description: 'Version control, build tools and deployment workflows.',
+    description: 'Tools used for source control, development and deployment.',
     skills: [
       'Git',
       'GitHub',
       'Vite',
-      'GitHub Actions',
       'Netlify',
-      'Basic Docker',
     ],
+  },
+];
+
+const additionalSkills = [
+  {
+    name: 'Next.js',
+    description: 'React framework fundamentals',
+  },
+  {
+    name: 'Node.js',
+    description: 'Backend development fundamentals',
+  },
+  {
+    name: 'Express.js',
+    description: 'REST API development basics',
+  },
+  {
+    name: 'MongoDB',
+    description: 'Database and CRUD fundamentals',
+  },
+  {
+    name: 'Firebase',
+    description: 'Authentication and Firestore basics',
   },
 ];
 
@@ -78,14 +97,17 @@ const Skills = () => {
       className="w-full min-h-screen bg-[#0a192f] text-gray-300 py-24"
     >
       <div className="max-w-[1100px] mx-auto px-6 sm:px-8">
+
+        {/* Main Skills */}
         <div className="mb-10">
           <p className="text-4xl sm:text-5xl font-bold inline-block border-b-4 border-pink-600 pb-2">
             Technical Skills
           </p>
 
           <p className="text-[#8892b0] mt-5 max-w-2xl leading-relaxed">
-            Technologies and tools I have used in frontend development,
-            application maintenance and independent projects.
+            Technologies and tools I have used to build, maintain and
+            improve responsive web applications across professional
+            and personal projects.
           </p>
         </div>
 
@@ -116,6 +138,44 @@ const Skills = () => {
             </div>
           ))}
         </div>
+
+        {/* Additional Exposure */}
+        <div className="mt-16">
+          <div className="mb-7">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#ccd6f6]">
+              Additional Exposure
+            </h2>
+
+            <p className="text-[#8892b0] mt-3 max-w-2xl leading-relaxed">
+              Basic knowledge of backend technologies and full-stack
+              development concepts through independent learning and projects.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {additionalSkills.map((skill) => (
+              <div
+                key={skill.name}
+                className="bg-[#112240] border border-[#233554] rounded-lg p-5 hover:border-pink-500/70 transition-colors"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-lg font-semibold text-[#ccd6f6]">
+                    {skill.name}
+                  </h3>
+
+                  <span className="text-xs text-pink-400 border border-pink-500/30 rounded px-2 py-1 whitespace-nowrap">
+                    Basic
+                  </span>
+                </div>
+
+                <p className="text-sm text-[#8892b0] mt-3">
+                  {skill.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
       </div>
     </section>
   );

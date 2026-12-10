@@ -18,10 +18,16 @@ const Contact = () => {
       ...prev,
       [name]: value,
     }));
+
+    if (status) {
+      setStatus('');
+    }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (isSubmitting) return;
 
     setIsSubmitting(true);
     setStatus('');
@@ -60,15 +66,22 @@ const Contact = () => {
       className="w-full min-h-screen bg-[#0a192f] text-gray-300 flex justify-center items-center py-24 px-6"
     >
       <div className="max-w-[700px] w-full">
+
+        {/* Heading */}
         <div className="pb-8">
           <p className="text-4xl sm:text-5xl font-bold inline-block border-b-4 border-pink-600 pb-2">
-            Contact Me
+            Get In Touch
           </p>
 
+          <h2 className="text-2xl font-bold text-[#ccd6f6] mt-7">
+            Let's discuss your next opportunity or project.
+          </h2>
+
           <p className="text-[#8892b0] py-5 leading-relaxed">
-            Have a React.js opportunity, a website project or an idea you'd
-            like to discuss? Send me a message using the form below, or email
-            me directly.
+            I'm interested in React.js frontend development opportunities
+            and freelance website projects. If you're looking for someone
+            to contribute to your team or build a web experience, feel free
+            to get in touch.
           </p>
 
           <a
@@ -79,6 +92,7 @@ const Contact = () => {
           </a>
         </div>
 
+        {/* Contact form */}
         <form
           className="flex flex-col gap-5"
           method="POST"
@@ -156,21 +170,21 @@ const Contact = () => {
 
           {status === 'success' && (
             <p className="text-green-400 text-sm" role="status">
-              Your message has been sent successfully!
+              Your message has been sent successfully. Thank you for reaching out!
             </p>
           )}
 
           {status === 'error' && (
             <p className="text-red-400 text-sm" role="alert">
-              Unable to send your message. Please try again.
+              Unable to send your message. Please try again or contact me directly by email.
             </p>
           )}
         </form>
 
         <p className="text-xs text-[#8892b0] mt-6">
-          Your message will be submitted through the existing contact form
-          service.
+          Your message is submitted securely through the contact form service.
         </p>
+
       </div>
     </section>
   );
