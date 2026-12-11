@@ -6,17 +6,23 @@ import digitalImage from '../assets/Digital.png';
 import codeupImage from '../assets/Codeup.png';
 import freightcoreImage from '../assets/FreightCore.png';
 import ecommerceImage from '../assets/Ecommerce.png';
-import cricscoreImage from "../assets/CricScorePro.png";
+import cricscoreImage from '../assets/CricScorePro.png';
 
 const projects = [
-    {
+  {
     title: 'CricScore – Cricket Scoring Application',
     type: 'Personal Project',
     category: 'Sports Web Application',
     image: cricscoreImage,
     description:
-      'Built a cricket scoring application featuring match setup, team and player management, ball-by-ball scoring and match scorecards.',
+      'Developed a cricket scoring application to manage matches, teams and players, with ball-by-ball scoring and match scorecards.',
+    highlights: [
+      'Match setup and team management',
+      'Player selection and management',
+      'Ball-by-ball scoring and scorecards',
+    ],
     technologies: ['React.js', 'Tailwind CSS'],
+    note: 'The live link is an earlier prototype. A newer version is currently under development.',
     demo: 'https://cricscorepro.netlify.app/',
   },
   {
@@ -25,7 +31,12 @@ const projects = [
     category: 'Digital Marketing Website',
     image: digitalImage,
     description:
-      'An independently developed digital marketing website, demonstrating responsive page layouts and frontend implementation.',
+      'Independently developed a digital marketing website with responsive page layouts and a modern frontend user interface.',
+    highlights: [
+      'Responsive website layouts',
+      'Frontend page implementation',
+      'Consistent visual presentation',
+    ],
     technologies: ['React.js'],
     demo: 'https://tecezes.netlify.app/',
   },
@@ -35,7 +46,12 @@ const projects = [
     category: 'Logistics Website Concept',
     image: freightcoreImage,
     description:
-      'A logistics website concept featuring freight services, shipment visibility concepts, network performance sections and a modern business-oriented user interface.',
+      'Created a logistics website concept focused on presenting freight services, shipment visibility concepts and logistics network information through a modern business-oriented interface.',
+    highlights: [
+      'Freight service presentation',
+      'Shipment visibility concepts',
+      'Network and performance sections',
+    ],
     technologies: ['Next.js', 'React.js', 'Tailwind CSS'],
     demo: 'https://freightcore-logistics-teal.vercel.app/',
   },
@@ -45,7 +61,12 @@ const projects = [
     category: 'E-commerce Frontend',
     image: ecommerceImage,
     description:
-      'Developed an e-commerce frontend featuring product listings, category browsing and shopping cart functionality using reusable components.',
+      'Developed an e-commerce frontend with reusable components for browsing products, exploring categories and managing shopping cart items.',
+    highlights: [
+      'Product listing and browsing',
+      'Category-based product navigation',
+      'Shopping cart functionality',
+    ],
     technologies: ['Next.js', 'React.js', 'TypeScript', 'Tailwind CSS'],
     demo: 'https://e-commerce-alpha-snowy-50.vercel.app/',
   },
@@ -55,8 +76,13 @@ const projects = [
     category: 'Business Website',
     image: agragaImage,
     description:
-      'A company website project included to demonstrate professional website development experience. Source code is confidential.',
-    technologies: ['HTML', 'CSS','JS','Responsive UI'],
+      'A professional website project included as part of my company experience, demonstrating frontend website implementation using core web technologies.',
+    highlights: [
+      'Frontend website development',
+      'HTML, CSS and JavaScript implementation',
+      'Responsive user interface',
+    ],
+    technologies: ['HTML5', 'CSS3', 'JavaScript'],
     demo: 'https://agraga.com',
   },
   {
@@ -65,11 +91,15 @@ const projects = [
     category: 'Company Website',
     image: codeupImage,
     description:
-      'A company website project included as part of my professional experience, demonstrating frontend development and responsive website implementation.',
-    technologies: ['HTML', 'CSS','JS','Responsive UI'],
+      'A company website project showcasing my professional frontend development experience and implementation of responsive website interfaces.',
+    highlights: [
+      'Frontend website development',
+      'HTML, CSS and JavaScript implementation',
+      'Responsive page layouts',
+    ],
+    technologies: ['HTML5', 'CSS3', 'JavaScript'],
     demo: 'https://codeupglobal.com/',
   },
-  
 ];
 
 const Work = () => {
@@ -85,10 +115,11 @@ const Work = () => {
           </p>
 
           <p className="text-[#8892b0] mt-5 max-w-2xl leading-relaxed">
-            A selection of professional and personal projects showcasing my
-            frontend development experience, responsive UI implementation
-            and React.js skills. Company projects are presented as experience
-            highlights; their source code is not publicly available.
+            Explore a selection of my personal projects and professional
+            project experience, highlighting frontend development, React.js
+            applications, responsive interfaces and modern web technologies.
+            Company projects are presented as experience highlights; their
+            source code is confidential.
           </p>
         </div>
 
@@ -104,6 +135,7 @@ const Work = () => {
                   alt={`${project.title} project screenshot`}
                   className="w-full h-full object-cover object-top"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
 
@@ -126,6 +158,24 @@ const Work = () => {
                   {project.description}
                 </p>
 
+                <div className="mt-5">
+                  <h4 className="text-sm font-semibold text-[#ccd6f6] mb-2">
+                    Key Features
+                  </h4>
+
+                  <ul className="space-y-2">
+                    {project.highlights.map((highlight) => (
+                      <li
+                        key={highlight}
+                        className="flex items-start gap-2 text-sm text-[#8892b0]"
+                      >
+                        <span className="text-pink-500 mt-0.5">▹</span>
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
                 <div className="flex flex-wrap gap-2 mt-5">
                   {project.technologies.map((technology) => (
                     <span
@@ -137,18 +187,24 @@ const Work = () => {
                   ))}
                 </div>
 
+                {project.note && (
+                  <p className="text-xs text-[#8892b0] leading-relaxed mt-4">
+                    {project.note}
+                  </p>
+                )}
+
                 <div className="mt-6">
                   <a
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`Visit ${project.title} website`}
                     className="inline-flex items-center justify-center rounded px-5 py-2.5 bg-pink-600 text-white font-semibold hover:bg-pink-700 transition-colors"
                   >
                     Visit Website
                   </a>
                 </div>
               </div>
-              
             </article>
           ))}
         </div>
